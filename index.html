@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מצדה — טיול יום 24.4.2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand:    { 50:'#fdf8f0', 100:'#f9edd8', 200:'#f1d9a8', 300:'#e8c278', 400:'#dfa94a', 500:'#d4902a', 600:'#b87420', 700:'#8b5416', 800:'#5e380f', 900:'#3a2108' },
+            clay:    { 400:'#c1440e', 500:'#a33a0b', 600:'#7d2c07' },
+            desert:  { 50:'#faf6f0', 800:'#2c1810', 900:'#1a0e08' },
+          },
+          fontFamily: { heebo: ['Heebo', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Heebo', sans-serif; }
+    body { background: #1a0e08; }
+
+    .tab-btn { transition: all 0.2s ease; }
+    .tab-btn.active { background: #d4902a; color: #fff; box-shadow: 0 2px 12px rgba(212,144,42,0.4); }
+    .tab-btn:not(.active):hover { background: rgba(212,144,42,0.15); }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .timeline-dot { width: 14px; height: 14px; min-width: 14px; border-radius: 50%; background: #d4902a; border: 2px solid #f1d9a8; margin-top: 4px; }
+    .timeline-line { width: 2px; background: linear-gradient(to bottom, #d4902a, #8b5416); flex-shrink: 0; margin: 4px auto; }
+
+    .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,144,42,0.2); border-radius: 12px; }
+    .card-warm { background: rgba(212,144,42,0.08); border: 1px solid rgba(212,144,42,0.3); border-radius: 12px; }
+    .card-alert { background: rgba(193,68,14,0.1); border: 1px solid rgba(193,68,14,0.4); border-radius: 12px; }
+    .card-green { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.25); border-radius: 12px; }
+
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+    .map-btn { display: flex; align-items: center; gap: 8px; background: rgba(66,133,244,0.15); border: 1px solid rgba(66,133,244,0.4); border-radius: 10px; padding: 12px 16px; color: #7db3f8; text-decoration: none; transition: all 0.2s; }
+    .map-btn:hover { background: rgba(66,133,244,0.25); color: #a8ccff; }
+
+    .site-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(212,144,42,0.15); border: 1px solid rgba(212,144,42,0.3); border-radius: 20px; font-size: 13px; color: #e8c278; }
+
+    @media (max-width: 640px) {
+      .tabs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .tabs-inner { min-width: max-content; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-sand-100">
+
+  <!-- Header -->
+  <div class="relative overflow-hidden" style="background: linear-gradient(135deg, #3a2108 0%, #5e380f 40%, #3a2108 100%);">
+    <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 20%22><path d=%22M0 15 Q25 5 50 15 Q75 5 100 15 L100 20 L0 20Z%22 fill=%22%23d4902a%22 opacity=%220.3%22/></svg>'); background-size: 200px; background-position: bottom;"></div>
+    <div class="relative px-4 py-6 text-center">
+      <div class="text-5xl mb-2">🏔️</div>
+      <h1 class="text-3xl font-bold text-sand-200 mb-1">מצדה</h1>
+      <p class="text-sand-400 text-sm font-medium tracking-widest">טיול יום | יום חמישי, 24 באפריל 2026</p>
+      <div class="mt-3 flex justify-center gap-3 flex-wrap">
+        <span class="badge" style="background:rgba(212,144,42,0.2);color:#e8c278;border:1px solid rgba(212,144,42,0.4)">יציאה מערד 10:00–11:00</span>
+        <span class="badge" style="background:rgba(193,68,14,0.2);color:#f0a080;border:1px solid rgba(193,68,14,0.4)">עלייה מהסוללה הרומית</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="sticky top-0 z-10" style="background:#1a0e08;border-bottom:1px solid rgba(212,144,42,0.2)">
+    <div class="tabs-scroll px-3 py-2">
+      <div class="tabs-inner flex gap-2">
+        <button class="tab-btn active rounded-lg px-4 py-2 text-sm font-semibold text-sand-200 whitespace-nowrap" onclick="switchTab('schedule')">⏱ לוח זמנים</button>
+        <button class="tab-btn rounded-lg px-4 py-2 text-sm font-semibold text-sand-200 whitespace-nowrap" onclick="switchTab('history')">📜 היסטוריה</button>
+        <button class="tab-btn rounded-lg px-4 py-2 text-sm font-semibold text-sand-200 whitespace-nowrap" onclick="switchTab('geo')">🗺 גאוגרפיה</button>
+        <button class="tab-btn rounded-lg px-4 py-2 text-sm font-semibold text-sand-200 whitespace-nowrap" onclick="switchTab('ramp')">⛰ הסוללה הרומית</button>
+        <button class="tab-btn rounded-lg px-4 py-2 text-sm font-semibold text-sand-200 whitespace-nowrap" onclick="switchTab('sites')">🏛 אתרים</button>
+        <button class="tab-btn rounded-lg px-4 py-2 text-sm font-semibold text-sand-200 whitespace-nowrap" onclick="switchTab('tips')">💡 טיפים</button>
+        <button class="tab-btn rounded-lg px-4 py-2 text-sm font-semibold text-sand-200 whitespace-nowrap" onclick="switchTab('maps')">📍 מפות</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-2xl mx-auto px-4 py-6 space-y-4">
+
+    <!-- ===== SCHEDULE ===== -->
+    <div id="tab-schedule" class="section active space-y-4">
+      <h2 class="text-xl font-bold text-sand-300">לוח זמנים</h2>
+
+      <div class="card-alert p-4">
+        <p class="text-sm font-semibold text-orange-300">☀️ מזג אוויר צפוי: 30–36°C | יובש מלא | אין צל ברוב הנתיב</p>
+      </div>
+
+      <div class="space-y-0">
+        <!-- Timeline items -->
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line h-16"></div>
+          </div>
+          <div class="pb-4">
+            <p class="font-bold text-sand-200">10:00–11:00 — יציאה מערד</p>
+            <p class="text-sm text-sand-400">מרכז ערד / נקודת מפגש. בדקו שכולם הביאו מים ♻️</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line h-16"></div>
+          </div>
+          <div class="pb-4">
+            <p class="font-bold text-sand-200">~11:00–11:30 — נסיעה (25–30 דקות)</p>
+            <p class="text-sm text-sand-400">כביש 3199 (כביש מצדה) → כניסה מערבית. נוף מדבר מהמם</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line h-16"></div>
+          </div>
+          <div class="pb-4">
+            <p class="font-bold text-sand-200">~11:30 — חניון מערבי</p>
+            <p class="text-sm text-sand-400">מרכז מבקרים קטן, חניה, שירותים. קניית כרטיסים. כ-35 ₪ לאדם</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center">
+            <div class="timeline-dot" style="background:#c1440e"></div>
+            <div class="timeline-line h-20"></div>
+          </div>
+          <div class="pb-4">
+            <p class="font-bold text-sand-200">~11:45–12:10 — עלייה בסוללה הרומית</p>
+            <p class="text-sm text-sand-400">הליכה ~20–25 דקות במעלה הסוללה. משופע אבל לא קשה. <span class="text-orange-300 font-semibold">שתו מים!</span></p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center">
+            <div class="timeline-dot" style="background:#4ade80"></div>
+            <div class="timeline-line h-40"></div>
+          </div>
+          <div class="pb-4">
+            <p class="font-bold text-sand-200">~12:10–14:30 — סיור על ההר</p>
+            <div class="text-sm text-sand-400 mt-1 space-y-1">
+              <p>🏛 ארמון הצפוני (3 מדרגות) — הנוף הכי עוצמתי</p>
+              <p>🛁 בית המרחץ הרומי</p>
+              <p>🕍 בית הכנסת העתיק</p>
+              <p>⛪ הכנסייה הביזנטית</p>
+              <p>🏺 מחסני אוכל</p>
+              <p>🕌 הארמון המערבי</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line h-16"></div>
+          </div>
+          <div class="pb-4">
+            <p class="font-bold text-sand-200">~14:30–15:00 — ירידה + הסתדרות</p>
+            <p class="text-sm text-sand-400">ירידה ~20 דקות. שתייה, מנוחה בחניון. ייתכן שיהיה חם מאוד</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center">
+            <div class="timeline-dot" style="background:#60a5fa"></div>
+          </div>
+          <div class="pb-4">
+            <p class="font-bold text-sand-200">~15:00–15:30 — חזרה לערד</p>
+            <p class="text-sm text-sand-400">נסיעה חזרה. כ-25 דקות. שקיעה בדרך חזרה — מרהיבה</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HISTORY ===== -->
+    <div id="tab-history" class="section space-y-4">
+      <h2 class="text-xl font-bold text-sand-300">היסטוריה</h2>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🏗 בניית מצדה — הורדוס, ~37–4 לפנה"ס</p>
+        <p class="text-sm text-sand-300 leading-relaxed">הורדוס המלך בנה את מצדה כמבצר מפלט מפואר — חצר מלוכה בלב המדבר. הוא ידע שאויבים רבים מאיימים עליו, ורצה מקום שממנו יוכל לברוח. הוא בנה שם שני ארמונות מפוארים, מחסני מזון לשנים, בריכות מים ענקיות חצובות בסלע, ואמבטיות רומיות — הכל ברמת מותרות שמפתיעה עד היום. מצדה נבנתה להחזיק מעמד גם בצור ממושך.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">⚔️ המרד הגדול — 66–74 לספירה</p>
+        <p class="text-sm text-sand-300 leading-relaxed">ב-66 לספירה פרץ המרד היהודי הגדול נגד רומא. קנאים (סיקריים) בראשות מנחם בן יהודה כבשו את מצדה מהנציב הרומי. אחרי שנהרג מנחם בירושלים, המשפחה שלו — אלעזר בן יאיר — ברחה למצדה עם ~960 אנשים, נשים וילדים. בשנת 70 נפלה ירושלים, נחרב הבית השני, ומצדה נשארה המוצב היהודי האחרון.</p>
+      </div>
+
+      <div class="card-alert p-4 space-y-2">
+        <p class="font-bold text-orange-300 text-base">🔥 הנפילה — 73–74 לספירה</p>
+        <p class="text-sm text-sand-300 leading-relaxed">המושל הרומי פלאביוס סילוה הגיע עם הלגיון העשירי — כ-15,000 חיילים. הוא הקיף את ההר בחומה שלמה וסוגר כל מוצא. הרומאים בנו את <strong class="text-sand-200">הסוללה שאתם עולים בה מחר</strong> — רמפה עצומה מהצד המערבי, ועליה פרצו לתוך המבצר. ערב הפרצה, בחרו המגינים בחרב על פני שבי. שבעה ניצולים סיפרו את הסיפור. יוסף בן מתתיהו תיעד הכל ב"מלחמות היהודים".</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🔍 הגילוי מחדש — 1963–1965</p>
+        <p class="text-sm text-sand-300 leading-relaxed">יגאל ידין ניהל חפירות ארכאולוגיות מסיביות עם מאות מתנדבים מכל העולם. הם מצאו את חדרי המצור בדיוק כפי שתואר, גלילי תורה, שמות על חרסים (ייתכן שחלקם שמות המגינים), גרעיני תמר, ומטבעות. ב-2001 הכריז אונסק"ו על מצדה כאתר מורשת עולמית.</p>
+      </div>
+
+      <div class="card-warm p-4">
+        <p class="font-bold text-sand-200 text-base">🛡 מצדה לא תיפול שנית</p>
+        <p class="text-sm text-sand-300 leading-relaxed">עשרות שנים נשבעו חיילי צה"ל על ההר במסגרת "טקס מצדה". הסיסמה "מצדה לא תיפול שנית" הפכה לסמל לאומי. המיתוס קשור ישירות לדרך שעולים בה — דרך הסוללה הרומית, שממנה פרצו.</p>
+      </div>
+    </div>
+
+    <!-- ===== GEOGRAPHY ===== -->
+    <div id="tab-geo" class="section space-y-4">
+      <h2 class="text-xl font-bold text-sand-300">גאוגרפיה</h2>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card-warm p-3 text-center">
+          <p class="text-2xl font-bold text-sand-200">450 מ'</p>
+          <p class="text-xs text-sand-400 mt-1">גובה מעל ים המלח</p>
+        </div>
+        <div class="card-warm p-3 text-center">
+          <p class="text-2xl font-bold text-sand-200">57 מ'</p>
+          <p class="text-xs text-sand-400 mt-1">גובה הצוקים מעל הסביבה</p>
+        </div>
+        <div class="card-warm p-3 text-center">
+          <p class="text-2xl font-bold text-sand-200">~600 מ'</p>
+          <p class="text-xs text-sand-400 mt-1">אורך הרמה</p>
+        </div>
+        <div class="card-warm p-3 text-center">
+          <p class="text-2xl font-bold text-sand-200">~300 מ'</p>
+          <p class="text-xs text-sand-400 mt-1">רוחב הרמה</p>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🌍 מיקום</p>
+        <p class="text-sm text-sand-300 leading-relaxed">מצדה ממוקמת בשולי מדבר יהודה, בגדה המערבית של ים המלח, כ-25 ק"מ דרומית לעין גדי. ההר הוא <strong class="text-sand-200">מסה</strong> — רמה בודדת מוקפת צוקים תלולים מכל הצדדים. כנראה שזה בדיוק מה שמשך את הורדוס לבנות כאן.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🌊 ים המלח מהמרפסת</p>
+        <p class="text-sm text-sand-300 leading-relaxed">מהרמה רואים את ים המלח — <strong class="text-sand-200">הנקודה הנמוכה ביותר על פני האדמה, כ-430 מטר מתחת לפני הים</strong>. מעבר לים — הרי מואב של ירדן. ים המלח הולך ומתכווץ משנה לשנה, וניתן לראות את הקו הלבן של המלח לאורך החוף.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🏜 מדבר יהודה</p>
+        <p class="text-sm text-sand-300 leading-relaxed">המדבר שמסביב הוא חלק מהבקע הסורי-אפריקאי — הסדק הגיאולוגי הארוך בעולם. קיבולת גשם: כ-50 מ"מ בשנה בלבד (ירושלים מקבלת פי 10). הצמחייה נדירה — עצי שיטה בוואדיות. אפשרי לראות נמרים ביהודה, יעלים, ורחמים (נשר).
+
+הנוף המדברי שנראה מהכביש 3199 בדרך ממצדה — הוואדיות, הצבעים, השכבות הגיאולוגיות — הוא חלק מהחוויה.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🌡 מזג אוויר באפריל</p>
+        <p class="text-sm text-sand-300 leading-relaxed">אפריל הוא כבר חם. צפו ל-<strong class="text-orange-300">30–36°C</strong> בשעות הצהריים, עם לחות נמוכה (מה שמאפשר להזיע ולהתקרר, אבל גם מייבש מהר). אין עננים ואין צל ברוב שביל הסוללה. הרוח מהמרפסת יכולה לרמות — נראה נחמד אבל השמש חזקה.</p>
+      </div>
+    </div>
+
+    <!-- ===== ROMAN RAMP ===== -->
+    <div id="tab-ramp" class="section space-y-4">
+      <h2 class="text-xl font-bold text-sand-300">הסוללה הרומית</h2>
+
+      <div class="card-alert p-4">
+        <p class="text-sm font-bold text-orange-300">🏹 אתם הולכים בדיוק על הסוללה שבנו הרומאים לפני 1,950 שנה</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">⚙️ כיצד נבנתה</p>
+        <p class="text-sm text-sand-300 leading-relaxed">פלאביוס סילוה הבין שהר כמעט בלתי ניתן לכיבוש — אלא מהצד המערבי, שם ישנה תצורת אדמה טבעית גבוהה. הרומאים ניצלו זאת: עם 15,000 חיילים ואסירים יהודים, הם בנו בחודשים ספורים <strong class="text-sand-200">רמפה של אבנים, עפר ועצים</strong> מגובה ~300 מטר עד לחומה בראש ההר. בראש הסוללה הם הציבו מגדל קטפולטה ששבר את החומה.</p>
+      </div>
+
+      <div class="card-warm p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🥾 העלייה מחר</p>
+        <div class="text-sm text-sand-300 space-y-2">
+          <p><strong class="text-sand-200">זמן עלייה:</strong> ~20–25 דקות</p>
+          <p><strong class="text-sand-200">קושי:</strong> בינוני — שיפוע מתמשך אבל נוח, לא צעדים תלולים</p>
+          <p><strong class="text-sand-200">מה לצפות:</strong> דרך סלולה ומסודרת. קצת אבק. חשיפה מלאה לשמש.</p>
+          <p><strong class="text-sand-200">לעומת שביל הנחש:</strong> הסוללה קצרה פי 2–3 ונוחה יותר. החלטה טובה.</p>
+          <p><strong class="text-sand-200">כיוון:</strong> מהכניסה המערבית ישירות לשביל. יש שלטים ברורים.</p>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🏛 מה לראות בדרך</p>
+        <p class="text-sm text-sand-300 leading-relaxed">בזמן העלייה — תסתכלו מסביבכם: ניתן לזהות שרידים של <strong class="text-sand-200">החומה המקיפה</strong> שבנו הרומאים (circumvallation wall) בתחתית ההר — חומה ששיבשה כל אפשרות בריחה. 8 מחנות רומאים שהוצבו מסביב ניתנים לזיהוי חלקי גם היום מהאוויר.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">⬇️ ירידה</p>
+        <p class="text-sm text-sand-300 leading-relaxed">יורדים באותו שביל — הסוללה בלבד. הירידה קלה יותר פיזית, אבל <strong class="text-orange-300">שימו לב לברכיים</strong>. לאחר שעתיים+ בשמש, הרגליים עייפות. קחו את הזמן.</p>
+      </div>
+    </div>
+
+    <!-- ===== SITES ===== -->
+    <div id="tab-sites" class="section space-y-4">
+      <h2 class="text-xl font-bold text-sand-300">אתרים על ההר</h2>
+      <p class="text-sm text-sand-400">הרמה גדולה — לא חייבים לראות הכל. הנה הכי שווים:</p>
+
+      <div class="card-warm p-4 space-y-2">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">🏛</span>
+          <div>
+            <p class="font-bold text-sand-200">ארמון הצפוני ⭐ חובה</p>
+            <span class="site-badge">ארמון הורדוס</span>
+          </div>
+        </div>
+        <p class="text-sm text-sand-300 leading-relaxed">הארמון המרשים ביותר — שלוש מדרגות טרסות על צוק התלול. מכאן הנוף הכי טוב על ים המלח. כאן ישב הורדוס. הקירות עדיין מכוסים טיח מצוין. <strong class="text-sand-200">אל תפספסו.</strong></p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">🛁</span>
+          <p class="font-bold text-sand-200">בית המרחץ הרומי</p>
+        </div>
+        <p class="text-sm text-sand-300 leading-relaxed">אמבטיה מפוארת עם 3 חדרים: קר (פריגידריום), פושר (טפידריום), חם (קלדריום). הרצפה עמדה על עמודונים ומתחתיה זרם אוויר חם. שמורה מצוין.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">🕍</span>
+          <p class="font-bold text-sand-200">בית הכנסת</p>
+        </div>
+        <p class="text-sm text-sand-300 leading-relaxed">אחד מבתי הכנסת העתיקים בעולם — מהתקופה שלפני חורבן הבית. כאן התפלל אלעזר בן יאיר ואנשיו. נמצאו כאן שברי מגילות.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">⛪</span>
+          <p class="font-bold text-sand-200">הכנסייה הביזנטית</p>
+        </div>
+        <p class="text-sm text-sand-300 leading-relaxed">מפתיע — נזירים ביזנטיים גרו על מצדה בסביבות המאה ה-5–6 לספירה. הם בנו כנסייה קטנה עם פסיפס מרהיב שנשמר חלקית.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">🏺</span>
+          <p class="font-bold text-sand-200">מחסני האוכל</p>
+        </div>
+        <p class="text-sm text-sand-300 leading-relaxed">חדרים ארוכים ומוצלים לאחסון מזון לשנים. הורדוס ידע לתכנן. כאן נמצאו שרידי תמרים, יין ושמן מלפני 2,000 שנה.</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">💧</span>
+          <p class="font-bold text-sand-200">הבורות ומערכת המים</p>
+        </div>
+        <p class="text-sm text-sand-300 leading-relaxed">הורדוס חצב 12 בורות ענקיים בסלע — קיבולת של ~40,000 קוב מים. מי גשם מהגבעות המסביב הוזרמו בתעלות ישירות לבורות. גאונות הנדסית.</p>
+      </div>
+    </div>
+
+    <!-- ===== TIPS ===== -->
+    <div id="tab-tips" class="section space-y-4">
+      <h2 class="text-xl font-bold text-sand-300">טיפים לטיול</h2>
+
+      <div class="card-alert p-4 space-y-3">
+        <p class="font-bold text-orange-300 text-base">🚨 חשוב מאוד — מים</p>
+        <p class="text-sm text-sand-300">בואו עם <strong class="text-white">לפחות 2–3 ליטר לאדם</strong>. אין מקום לקנות מים על ההר. המרחק המרכז מבקרים מוגבל. חום + מדבר + מאמץ = התייבשות מהירה. שתו גם בלי להרגיש צמאים.</p>
+      </div>
+
+      <div class="card-warm p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">👜 מה להביא</p>
+        <div class="grid grid-cols-2 gap-2 text-sm text-sand-300 mt-2">
+          <div class="flex items-center gap-2"><span>✅</span> כובע רחב שוליים</div>
+          <div class="flex items-center gap-2"><span>✅</span> קרם הגנה SPF 50+</div>
+          <div class="flex items-center gap-2"><span>✅</span> משקפי שמש</div>
+          <div class="flex items-center gap-2"><span>✅</span> נעליים סגורות</div>
+          <div class="flex items-center gap-2"><span>✅</span> מים, מים, מים</div>
+          <div class="flex items-center gap-2"><span>✅</span> חטיפים/סנדוויצ'ים</div>
+          <div class="flex items-center gap-2"><span>✅</span> טלפון טעון + בנק סוללה</div>
+          <div class="flex items-center gap-2"><span>✅</span> כסף מזומן + כרטיס</div>
+          <div class="flex items-center gap-2"><span>✅</span> גרביים (לא כפכפים!)</div>
+          <div class="flex items-center gap-2"><span>✅</span> בגד קל לקירור</div>
+        </div>
+      </div>
+
+      <div class="card-alert p-4 space-y-2">
+        <p class="font-bold text-orange-300 text-base">🚫 מה לא להביא / לא לעשות</p>
+        <div class="text-sm text-sand-300 space-y-1">
+          <p>❌ כפכפים — מסוכן בסוללה</p>
+          <p>❌ ציוד כבד מיותר — מתחמם מהר</p>
+          <p>❌ לעלות בשמש הכי חזקה (12:00–14:00) בלי עצירות בצל</p>
+          <p>❌ להפריד מקבוצה — תמיד ביחד</p>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🎟 כניסה ומחירים</p>
+        <div class="text-sm text-sand-300 space-y-1">
+          <p>💰 כניסה למבוגר: כ-35 ₪ (בדקו עדכני)</p>
+          <p>💰 ילדים עד 6: חינם</p>
+          <p>🕐 שעות פתיחה: 08:00–17:00 (בדקו לפני)</p>
+          <p>📞 אפשר לרכוש כרטיסים בכניסה</p>
+          <p>🅿️ חניה: בחניון המערבי — נוח ולא צפוף בד"כ</p>
+        </div>
+      </div>
+
+      <div class="card-green p-4 space-y-2">
+        <p class="font-bold text-green-300 text-base">💡 טיפים קטנים</p>
+        <div class="text-sm text-sand-300 space-y-1">
+          <p>🧴 מרחו קרם לפני שיוצאים מהרכב</p>
+          <p>📸 הנוף הכי יפה מהארמון הצפוני — תצלמו שם</p>
+          <p>🗺 יש שפן שמע (audio guide) ישראלי — מומלץ</p>
+          <p>🕍 בית הכנסת — כובע לגברים (מסורת)</p>
+          <p>⚡ הכניסה המערבית שקטה יותר מהמזרחית</p>
+          <p>🚗 בדרך חזרה — כביש 3199 עם נוף שקיעה מדהים</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MAPS ===== -->
+    <div id="tab-maps" class="section space-y-4">
+      <h2 class="text-xl font-bold text-sand-300">מפות וניווט</h2>
+
+      <div class="card-warm p-4 space-y-1">
+        <p class="text-sm text-sand-400">מסלול הנסיעה:</p>
+        <p class="font-bold text-sand-200">ערד → כניסה המערבית למצדה</p>
+        <p class="text-sm text-sand-400">~25–30 דקות, כ-30 ק"מ בכביש 3199</p>
+      </div>
+
+      <div class="space-y-3">
+
+        <a href="https://maps.app.goo.gl/jrVdH3b65mj1sJrz9"
+           target="_blank" rel="noopener" class="map-btn">
+          <span class="text-2xl">🚗</span>
+          <div>
+            <p class="font-semibold text-sm">ניווט: ערד ← כניסה מערבית מצדה</p>
+            <p class="text-xs opacity-70">פתח Google Maps עם המסלול המלא</p>
+          </div>
+          <span class="mr-auto text-xs opacity-50">↗</span>
+        </a>
+
+        <a href="https://maps.app.goo.gl/Z8M1fHGrh4fVx8Hh6"
+           target="_blank" rel="noopener" class="map-btn">
+          <span class="text-2xl">🅿️</span>
+          <div>
+            <p class="font-semibold text-sm">חניון מערבי — מצדה</p>
+            <p class="text-xs opacity-70">נקודת ההתחלה לסוללה הרומית</p>
+          </div>
+          <span class="mr-auto text-xs opacity-50">↗</span>
+        </a>
+
+        <a href="https://www.google.com/maps/search/masada+national+park+western+entrance/@31.3156,35.3537,15z"
+           target="_blank" rel="noopener" class="map-btn">
+          <span class="text-2xl">🏔️</span>
+          <div>
+            <p class="font-semibold text-sm">מצדה — מפה כללית</p>
+            <p class="text-xs opacity-70">ראה את ההר והסביבה מלמעלה</p>
+          </div>
+          <span class="mr-auto text-xs opacity-50">↗</span>
+        </a>
+
+        <a href="https://www.google.com/maps/dir/Arad,+Israel/Masada+National+Park,+Western+Entrance/@31.2745,35.2537,12z"
+           target="_blank" rel="noopener" class="map-btn">
+          <span class="text-2xl">🗺</span>
+          <div>
+            <p class="font-semibold text-sm">מסלול מפורט — ערד עד מצדה</p>
+            <p class="text-xs opacity-70">כביש 3199 דרך מדבר יהודה</p>
+          </div>
+          <span class="mr-auto text-xs opacity-50">↗</span>
+        </a>
+
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">📡 טיפ — ניווט ללא אינטרנט</p>
+        <p class="text-sm text-sand-300 leading-relaxed">האזור בין ערד למצדה לפעמים חלש בכיסוי סלולרי. מומלץ לפתוח Google Maps ולהוריד את האזור <strong class="text-sand-200">offline</strong> הלילה לפני הטיול: ב-Google Maps → חפשו "מצדה" → לחצו על שם המקום → שלוש נקודות → "הורד".</p>
+      </div>
+
+      <div class="card p-4 space-y-2">
+        <p class="font-bold text-sand-200 text-base">🧭 קואורדינטות גיבוי</p>
+        <div class="text-sm text-sand-400 space-y-1 font-mono">
+          <p>כניסה מערבית: 31.3156° N, 35.3537° E</p>
+          <p>ערד מרכז: 31.2589° N, 35.2127° E</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="text-center py-6 text-sand-600 text-xs px-4">
+    <p>טיול מצדה | 24.4.2026 | בהצלחה וטיול נעים! 🏔️</p>
+  </div>
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
